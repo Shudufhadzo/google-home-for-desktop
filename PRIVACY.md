@@ -1,6 +1,15 @@
 # Privacy
 
-Home Manager (formerly Home Speaker) runs on your Mac. It has no developer-operated account system, analytics, advertising, or backend. Optional integrations connect to the server/device addresses you configure.
+Home Manager (formerly Home Speaker) runs on your Mac or Windows PC. It has no developer-operated account system, analytics, advertising, or backend. Optional integrations connect to the server and device addresses you configure.
+
+## Windows
+
+- Local discovery uses the network gateway, SSDP, UPnP and Cast advertisements. Device links open in your default browser. Saved addresses, display names, rooms and favourites stay in `%LOCALAPPDATA%\Shudu\HomeManager`.
+- Home Assistant uses Windows Data Protection to encrypt the server address and token together for the current user. Use HTTPS to protect the token in transit. **Connections → Disconnect** removes the encrypted credential. Uninstalling preserves local settings.
+- While **Music & speakers** is open, the app reads volume and playback details from selected Cast receivers. Covers load into memory from public HTTPS URLs provided by the active session. The image host receives the request from the PC.
+- **Cast Windows audio** captures the default Windows output, including notification sounds. Selected receivers fetch the stream over an unencrypted local HTTP connection. Use a trusted private network. The app writes no audio file. **Stop sharing** or closing the app ends capture.
+
+## macOS
 
 - **Local Network:** discovers Cast receivers and other advertised services using Bonjour, sends a bounded IPv4 SSDP discovery request, fetches local UPnP descriptions, reads macOS's gateway address, and sends playback commands to the selected Cast receivers or group. It does not sweep ports or capture network traffic.
 - **Home inventory:** manual management addresses, room/favourite assignments, and the home-hub address/identifier are saved in local preferences. Remove a saved device in its details. Imported entity states stay in memory and are refreshed from the configured hub.
