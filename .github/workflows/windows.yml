@@ -1,0 +1,51 @@
+name: Windows installer
+
+on:
+  pull_request:
+    paths:
+      - 'Windows/**'
+      - 'Resources/**'
+      - 'Scripts/mock-home-hub.py'
+      - 'LICENSE'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select the .NET 8 SDK on the runner
+        run: |
+          '{"sdk":{"version":"8.0.100","rollForward":"latestFeature"}}' | Set-Content global.json
+          dotnet --version
+      - name: Test home controls and Cast playback
+        run: |
+          dotnet run --project Windows/Tests -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project Windows/CastTests -c Release
+      - name: Build the x64 app and per-user installer
+        run: |
+          ./Windows/Shared/Publish.ps1
+          $archives = @(Get-ChildItem dist/HomeManager-win-x64-*.zip)
+          if ($archives.Count -ne 1) { throw 'Expected one portable Windows build.' }
+          ./Windows/Shared/New-Installer.ps1 -Archive $archives[0].FullName
+          $setup = Get-Item dist/HomeManager-Setup-*-x64.exe
+          $expected = (Get-Content "$($setup.FullName).sha256").Split(' ')[0]
+          if ((Get-FileHash $setup.FullName).Hash -ne $expected) { throw 'Installer checksum mismatch.' }
+          "$($setup.Name) SHA-256 $expected" >> $env:GITHUB_STEP_SUMMARY
+      - name: Upload the unsigned installer and checksum for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: HomeManager-Windows-x64
+          path: |
+            dist/HomeManager-Setup-*-x64.exe
+            dist/HomeManager-Setup-*-x64.exe.sha256
+          if-no-files-found: error
+          compression-level: 0

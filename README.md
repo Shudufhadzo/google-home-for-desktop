@@ -1,6 +1,59 @@
-# Home Manager for macOS
+# Home Manager for macOS and Windows
 
 ![Home Manager logo](Resources/HomeSpeakerLogo.png)
+
+Manage devices, organise rooms and control music on Google Cast speakers from your desktop. Home Manager has separate native apps for macOS and Windows.
+
+## Installers
+
+| Platform | Download | Requirements |
+| --- | --- | --- |
+| macOS 0.5.6 | [Download the DMG](https://github.com/Shudufhadzo/google-home-for-macos/releases/download/v0.5.6/Home-Manager-0.5.6.dmg) | macOS 14.4 or newer, Apple silicon or Intel. Signed and notarized. |
+| Windows 0.3.1 preview | [Windows installer builds](https://github.com/Shudufhadzo/google-home-for-macos/actions?query=workflow%3A%22Windows+installer%22+is%3Asuccess) | Windows 10 build 19041 or newer, x64. Unsigned preview. |
+
+On macOS, open the DMG and drag **Home Manager.app** into **Applications**. For Windows, sign in to GitHub, open the successful **Windows installer** run for the pull request and download **HomeManager-Windows-x64** from **Artifacts**. Extract the ZIP to find the setup program and its SHA-256 checksum. These review downloads expire. You can also [build the Windows installer locally](#build-the-windows-packages).
+
+## Windows preview
+
+The [Windows project](Windows/HomeManager.csproj) builds a native x64 version with WinUI 3.
+It supports local device discovery, rooms, favourites, Home Assistant controls and [Cast audio](Windows/Casting/README.md).
+To follow music cast from your phone, open **Music & speakers** and select the same speaker or group. **Now playing** shows the available song details, cover, progress and speaker volume.
+See [Windows features and limitations](Windows/FEATURES.md) before use.
+
+### Install Home Manager on Windows
+
+Run `HomeManager-Setup-0.3.1-x64.exe` on Windows 10 build 19041 or later. Setup installs the app for your account, adds it to Start and offers a desktop shortcut. This build is unsigned.
+The installer includes the runtime files. You can install a newer version over the existing one.
+To remove a saved Home Assistant connection, select **Connections → Disconnect** before uninstalling.
+Remove the app through **Settings → Apps → Installed apps**. Preferences remain in `%LOCALAPPDATA%\Shudu\HomeManager`.
+
+### Build the Windows packages
+
+Use PowerShell 7, the .NET 8 SDK and Windows SDK with the WinUI build tools.
+From the repository root, run the following in PowerShell.
+
+```powershell
+.\Windows\Shared\Publish.ps1
+```
+
+Open `dist\HomeManager-win-x64-0.3.1\HomeManager.exe` or extract the entire ZIP on another x64 PC.
+Keep the runtime files beside the executable. The script prints the output paths and uses a timestamp for repeat builds.
+Local preview builds are unsigned. The macOS downloads below are separate.
+
+To create the installer, use Inno Setup 6.7.x and the exact ZIP printed by the publish step. Keep the matching `.sha256` file beside the ZIP.
+
+```powershell
+.\Windows\Shared\New-Installer.ps1 -Archive .\dist\HomeManager-win-x64-0.3.1.zip
+```
+
+The build verifies the ZIP checksum and app version, then writes a versioned installer and SHA-256 file to `dist`. If needed, supply `-Compiler` with the path to `ISCC.exe`.
+
+Home Manager uses native Windows navigation, controls and system colours. The shared folder provides window setup, JSON storage, build settings, manifest and packaging scripts.
+Each checkout includes a standalone copy in `Windows/Shared`. To build both against the same sources with the two repos side by side,
+run `.\Windows\Shared\Publish.ps1 -SharedSource ..\clearspace\Windows\Shared` from each root.
+The script checks for differences before using the shared directory.
+
+## macOS
 
 A native macOS home-management app, expanded from **Home Speaker**. Keep Cast devices, home-hub entities, routers, Wi-Fi extenders, and other advertised local devices together. Organize entries into rooms and favourites, control supported Home Assistant entities, and open network devices' management pages in Safari. **Music & speakers** retains Cast playback, volume, Apple Music metadata, and Mac audio streaming.
 
@@ -8,7 +61,7 @@ This is an independent project, not an official Google Home application. Compati
 
 [![macOS build and tests](https://github.com/Shudufhadzo/google-home-for-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/Shudufhadzo/google-home-for-macos/actions/workflows/ci.yml)
 
-## Download Home Manager 0.5.6
+### Download Home Manager 0.5.6 for macOS
 
 [**Download Home Manager 0.5.6 for macOS (.dmg)**](https://github.com/Shudufhadzo/google-home-for-macos/releases/download/v0.5.6/Home-Manager-0.5.6.dmg)
 

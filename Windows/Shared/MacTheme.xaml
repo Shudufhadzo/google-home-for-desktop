@@ -1,0 +1,144 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="MacSelection" Color="#220076F0" />
+            <SolidColorBrush x:Key="MacCanvas" Color="#F5F5F7" />
+            <SolidColorBrush x:Key="MacSidebar" Color="#EEF0F4" />
+            <SolidColorBrush x:Key="MacCard" Color="#FAFFFFFF" />
+            <SolidColorBrush x:Key="MacGlass" Color="#BFFFFFFF" />
+            <SolidColorBrush x:Key="MacGlassEdge" Color="#99FFFFFF" />
+            <SolidColorBrush x:Key="MacStroke" Color="#17000000" />
+            <SolidColorBrush x:Key="MacSecondary" Color="#606570" />
+            <SolidColorBrush x:Key="MacBlue" Color="#0877E5" />
+            <SolidColorBrush x:Key="MacBlueTint" Color="#150078FF" />
+            <SolidColorBrush x:Key="MacTeal" Color="#087E88" />
+            <SolidColorBrush x:Key="MacGreen" Color="#1A8547" />
+            <SolidColorBrush x:Key="MacButtonBlue" Color="#096BDA" />
+            <SolidColorBrush x:Key="MacButtonInk" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="MacInk" Color="#FF1D1D1F" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="MacSelection" Color="#493882DD" />
+            <SolidColorBrush x:Key="MacCanvas" Color="#1F2023" />
+            <SolidColorBrush x:Key="MacSidebar" Color="#292A2F" />
+            <SolidColorBrush x:Key="MacCard" Color="#FF303136" />
+            <SolidColorBrush x:Key="MacGlass" Color="#C127292F" />
+            <SolidColorBrush x:Key="MacGlassEdge" Color="#34FFFFFF" />
+            <SolidColorBrush x:Key="MacStroke" Color="#20FFFFFF" />
+            <SolidColorBrush x:Key="MacSecondary" Color="#BBBDC7" />
+            <SolidColorBrush x:Key="MacBlue" Color="#57ABFF" />
+            <SolidColorBrush x:Key="MacBlueTint" Color="#282F8FFF" />
+            <SolidColorBrush x:Key="MacTeal" Color="#57D6DB" />
+            <SolidColorBrush x:Key="MacGreen" Color="#53D890" />
+            <SolidColorBrush x:Key="MacButtonBlue" Color="#146ECB" />
+            <SolidColorBrush x:Key="MacButtonInk" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="MacInk" Color="#FFF5F5F7" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="MacSelection" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="MacCanvas" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="MacSidebar" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="MacCard" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="MacGlass" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="MacGlassEdge" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="MacStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="MacSecondary" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="MacBlue" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="MacBlueTint" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="MacTeal" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="MacGreen" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="MacButtonBlue" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="MacButtonInk" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="MacInk" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- A continuous selection surface for the split-view sidebar. Use the
+         ListViewItem selection model so arrow keys and UI Automation still work. -->
+    <Style x:Key="MacSidebarRow" TargetType="ListViewItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualMargin" Value="-1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Margin" Value="1,1" />
+        <Setter Property="Padding" Value="11,6" />
+        <Setter Property="MinHeight" Value="37" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <ContentPresenter x:Name="Surface" Control.IsTemplateFocusTarget="True"
+                                      FocusVisualMargin="{TemplateBinding FocusVisualMargin}"
+                                      Padding="{TemplateBinding Padding}" Background="Transparent"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Surface.Background" Value="{ThemeResource MacStroke}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Surface.Background" Value="{ThemeResource MacBlueTint}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Surface.Background" Value="{ThemeResource MacSelection}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOverSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Surface.Background" Value="{ThemeResource MacSelection}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PressedSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Surface.Background" Value="{ThemeResource MacSelection}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="EnabledStates">
+                                <VisualState x:Name="Enabled"/>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="Surface.Opacity" Value="0.45"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </ContentPresenter>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Keep the WinUI templates for keyboard, disabled and pointer states. -->
+    <Style x:Key="MacButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="{ThemeResource MacCard}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource MacStroke}" />
+        <Setter Property="Foreground" Value="{ThemeResource MacInk}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="Padding" Value="13,5" />
+    </Style>
+    <Style x:Key="MacPrimaryButton" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="Background" Value="{ThemeResource MacButtonBlue}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource MacStroke}" />
+        <Setter Property="Foreground" Value="{ThemeResource MacButtonInk}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="14,6" />
+    </Style>
+</ResourceDictionary>
